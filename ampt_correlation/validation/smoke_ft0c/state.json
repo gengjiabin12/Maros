@@ -1,0 +1,14 @@
+{
+  "fingerprint": "76c46e91814877c351e18eed3d53a03d452ec7983ae5cdb5e63105527a4a9723",
+  "events_done": 10,
+  "batches": [
+    {
+      "id": "file_c255d9e252bc863ecaac7c941f0c6ae60bf5eefaf6e91a719d0dfefab2ebeeec",
+      "sha256": "c255d9e252bc863ecaac7c941f0c6ae60bf5eefaf6e91a719d0dfefab2ebeeec",
+      "count": 10
+    }
+  ],
+  "pending": null,
+  "mode": "analyze",
+  "created": "2026-12-05 20:46:56"
+}

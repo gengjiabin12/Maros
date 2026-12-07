@@ -1,0 +1,14 @@
+{
+  "fingerprint": "b79273a043463f056585b0341b5b22eeb70f2e9b0b59223dcea0781de646668b",
+  "events_done": 10,
+  "batches": [
+    {
+      "id": "file_c255d9e252bc863ecaac7c941f0c6ae60bf5eefaf6e91a719d0dfefab2ebeeec",
+      "sha256": "c255d9e252bc863ecaac7c941f0c6ae60bf5eefaf6e91a719d0dfefab2ebeeec",
+      "count": 10
+    }
+  ],
+  "pending": null,
+  "mode": "calibrate",
+  "created": "2026-12-05 20:46:11"
+}

@@ -1,0 +1,70 @@
+5360      	! EFRM (sqrt(S_NN) in GeV if FRAME is CMS)
+CMS     	! FRAME
+A               ! PROJ
+A               ! TARG
+208             ! IAP (projectile A number)
+82              ! IZP (projectile Z number)
+208             ! IAT (target A number)
+82              ! IZT (target Z number)
+10              ! NEVNT (total number of events)
+0.              ! BMIN (mininum impact parameter in fm) 
+25.      	! BMAX (maximum impact parameter in fm, also see below)
+4          	! ISOFT (D=4): select Default AMPT or String Melting (see below)
+0.8             ! PARJ(41): Lund parameter a (for ISOFT=1 only)
+0.7             ! PARJ(42): Lund parameter b (for ISOFT=1 only)
+150       	! NTMAX: number of timesteps (D=150), see below
+1             	! (D=1,yes;0,no) flag for popcorn mechanism (netbaryon stopping)
+1.0       	! PARJ(5) to control BMBbar vs BBbar in popcorn (D=1.0)
+1       	! shadowing flag (D=1,yes; 0,no)
+3.2032d0 	! screening mass in 1/fm for scatterings among u/d/s/g.
+3.2032d0 	! screening mass in 1/fm for scatterings of heavy quarks.
+40      	! IZPC (D=40,forward-angle; 140,isotropic) 
+0       	! ihjsed: take HIJING seed from below (D=0) or at runtime(11)
+13150909        ! random seed for HIJING
+0       	! flag for K0s weak decays (D=0,no; 1,yes)
+1       	! flag for phi decays at end of hadron cascade (D=1,yes; 0,no)
+0       	! flag for pi0 decays at end of hadron cascade (D=0,no; 1,yes)
+0       	! optional OSCAR output (D=0,no; 1,yes; 2&3,more parton info)
+3               ! flag on initial & final state radiation (D=3,both yes; 0,no)
+1               ! flag on Kt kick (D=1,yes; 0,no)
+0       	! Flag for random orientation of reaction plane (D=0,no; 1,yes)
+
+%%%%%%%%%% Further explanations:
+	"D=" above indicates the parameter’s default value.
+BMAX:   the upper limit HIPR1(34)+HIPR1(35)=19.87fm (dAu), 25.60fm(AuAu).
+ISOFT:  1 Default, 
+        4 String Melting.
+PARJ(41) & (42): parameters a & b in the Lund symmetric splitting function 
+	for the default version of AMPT:
+	2.2 & 0.5/GeV^2 have been used for heavy ion (Au+Au, Pb+Pb) collisions, 
+	while the HIJING values (0.5 & 0.9/GeV^2) describe Nch in pp collisions.
+	Note: for the string melting version of AMPT, their values here have 
+	no effect because local nuclear scaling sets their values automatically.
+NTMAX:	number of timesteps for hadron cascade (with timestep=0.2fm/c).
+	Use a large value (e.g. 1000) for LHC studies or HBT studies at RHIC.
+	Using NTMAX=3 effectively turns off hadronic cascade.
+parton screening mass (in 1/fm): its square is inversely proportional to parton 
+        cross section: D=3.2032d0 gives 1.5mb cross section (as alphas=0.33).
+        Using 1d4 effectively turns off the corresponding parton scatterings.
+IZPC:	40 for forward-angle scatterings; 140 for isotropic scatterings
+	(this applies to cross sections for both light partons & heavy quarks).
+ihjsed: if =11, take HIJING random seed at runtime so that 
+	every run may be automatically different (see file 'exec').
+iksdcy: flag for K0s weak decays for comparison with data.
+iphidcy: flag for phi meson decays at the end of hadron cascade for comparison 
+	with data; default is yes; use 0 to turn off these decays. 
+	Note: phi meson decay during hadron cascade is always enabled.
+ipi0dcy: flag for pi0 electromagnetic decays at the end of hadron cascade for 
+	comparison with data; set to 1 to turn on pi0 decays. 
+ioscar:	0 Dafault,
+	1 Write output in the OSCAR format,
+	2 Write out the complete parton information 
+		(ana/parton-initial-afterPropagation.dat)
+        	right after string melting (before parton cascade),
+	3 Write out several more files on parton information (see readme).
+IHPR2(2): flag to turn off initial and final state radiation: 
+	0 both radiation off, 1 only final off, 2 only initial off, 3 both on.
+IHPR2(5): flag to turn off Pt kick due to soft interactions: 0 off, 1 on.
+	Setting both IHPR2(2) and IHPR2(5) to zero makes it more likely to 
+	have two high-Pt minijet partons that are close to back-to-back.
+iphirp: set to 1 to turn on random orientation of reaction plane (D=0)

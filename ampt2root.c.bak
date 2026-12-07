@@ -1,0 +1,84 @@
+// ampt2root.C
+// 将 AMPT 的 ampt.dat 转换为 ROOT 文件
+// 用法：root -l -q ampt2root.C
+
+#include <fstream>
+#include <iostream>
+#include <vector>
+
+#include "TFile.h"
+#include "TTree.h"
+
+void ampt2root(const char *infile = "/home/mima/下载/ampt-v1_51-v2_51/Ampt-v1.51-v2.51/ana/ampt.dat",
+               const char *outfile = "/home/mima/下载/ampt-v1_51-v2_51/Ampt-v1.51-v2.51/rootfile/ampt.root") {
+  std::ifstream fin(infile);
+  if (!fin.is_open()) {
+    std::cerr << "无法打开输入文件: " << infile << std::endl;
+    return;
+  }
+
+  TFile *fout = new TFile(outfile, "RECREATE");
+  TTree *tree = new TTree("ampt", "AMPT event tree");
+
+  // ---------- 事件级变量 ----------
+  Int_t evtNo, testNo, nPart;
+  Double_t b;
+  Int_t npp, npt, nesp, ninesp, nest, ninest;
+
+  tree->Branch("evtNo", &evtNo, "evtNo/I");
+
+  // ---------- 粒子级数组分支 ----------
+  // 固定上限设得足够大（AMPT 单事件粒子数通常远小于此）
+  const Int_t MaxPart = 200000;
+
+  Int_t pid[MaxPart];
+  Double_t px[MaxPart], py[MaxPart], pz[MaxPart], mass[MaxPart];
+  Double_t x[MaxPart], y[MaxPart], z[MaxPart], t[MaxPart];
+
+  tree->Branch("pid", pid, "pid[nPart]/I");
+  tree->Branch("px", px, "px[nPart]/D");
+  tree->Branch("py", py, "py[nPart]/D");
+  tree->Branch("pz", pz, "pz[nPart]/D");
+  Long64_t nEvents = 0;
+
+  while (true) {
+    // 读事件头（10 个字段）
+    fin >> evtNo >> testNo >> nPart >> b >> npp >> npt >> nesp >> ninesp >> nest >> ninest;
+
+    if (!fin)
+      break; // 文件结束或格式异常
+
+    if (nPart > MaxPart) {
+      std::cerr << "事件 " << evtNo
+                << " 粒子数 " << nPart
+                << " 超过数组上限 " << MaxPart << std::endl;
+      return;
+    }
+
+    // 读该事件的 nPart 行粒子信息
+    // 每行：pid px py pz mass x y z t
+    for (Int_t i = 0; i < nPart; ++i) {
+      fin >> pid[i] >> px[i] >> py[i] >> pz[i] >> mass[i] >> x[i] >> y[i] >> z[i] >> t[i];
+    }
+
+    if (!fin) {
+      std::cerr << "事件 " << evtNo << " 粒子数据读取不完整" << std::endl;
+      break;
+    }
+
+    tree->Fill();
+    ++nEvents;
+
+    if (nEvents % 1000 == 0)
+      std::cout << "已处理 " << nEvents << " 个事件" << std::endl;
+  }
+
+  std::cout << "共处理 " << nEvents << " 个事件" << std::endl;
+
+  fout->cd();
+  tree->Write();
+  fout->Close();
+  fin.close();
+
+  std::cout << "输出文件: " << outfile << std::endl;
+}
